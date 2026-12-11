@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horror Factory 16:9 - Terror en 2 Frases</title>
+  <link rel="stylesheet" href="Generador_videos_terror/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="panel">
+      <h1>
+        Horror Factory 16:9
+        <span class="badge">Terror ZIP</span>
+      </h1>
+
+      <div>
+        <label for="jsonInput">Lote de Historias en 2 Frases (JSON):</label>
+        <textarea id="jsonInput">[
+  {
+    "etiqueta": "TERROR EN 2 FRASES #1",
+    "titulo": "LA VOZ EN LA COCINA",
+    "frase1": "Escuché a mi mamá llamarme desde la cocina para cenar...",
+    "frase2": "Al bajar las escaleras, ella me jaló al clóset y susurró: 'No bajes, yo también lo escuché'."
+  },
+  {
+    "etiqueta": "TERROR EN 2 FRASES #2",
+    "titulo": "EL REFLEJO",
+    "frase1": "Anoche sonreí frente al espejo del baño antes de apagar la luz...",
+    "frase2": "Pero mi reflejo tardó dos segundos en dejar de sonreír."
+  }
+]</textarea>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="channelHandle">Tu Usuario / Marca:</label>
+          <input type="text" id="channelHandle" value="@RelatosOscurosTV" />
+        </div>
+        <div>
+          <label for="secondsInput">Duración por Video (seg):</label>
+          <input type="number" id="secondsInput" value="10" min="6" max="20" />
+        </div>
+      </div>
+
+      <div>
+        <label for="ctaInput">Llamado a la acción final:</label>
+        <input type="text" id="ctaInput" value="¿Te atreves a dormir con la luz apagada? 👁️👇" />
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-header">
+          <span id="batchCounter">Listo para generar</span>
+          <span id="batchPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="batchProgressBar"></div>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button class="btn-secondary" id="btnPreview">Vista Previa (Historia #1)</button>
+        <button class="btn-primary" id="btnStartBatch">Generar y Descargar Lote en ZIP</button>
+      </div>
+    </div>
+
+    <div class="preview-wrapper">
+      <div class="rec-badge hidden" id="recBadge">● GRABANDO TERROR</div>
+      <canvas id="horrorCanvas" width="1920" height="1080"></canvas>
+    </div>
+  </div>
+
+  <script src="Generador_videos_terror/app.js"></script>
+</body>
+</html>
